@@ -1,0 +1,39 @@
+:root {
+  --bg-primary: #e8eaf0;
+  --bg-secondary: #d0d4de;
+  --topbar-bg: rgba(255, 255, 255, 0.85);
+  --topbar-border: rgba(0, 0, 0, 0.08);
+  --tile-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  --tile-shadow-focus: 0 8px 32px rgba(0, 0, 0, 0.32);
+  --accent: #009ac7;
+  --text-primary: #1a1a2e;
+  --text-secondary: #555;
+  --focus-ring: #009ac7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #c8ccd8 0%, #dde0ea 50%, #c8ccd8 100%);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--text-primary);
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar hidden */
+::-webkit-scrollbar { display: none; }
