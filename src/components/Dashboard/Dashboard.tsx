@@ -3,27 +3,37 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useAppStore } from '../../store/useAppStore'
 import { useGamepad } from '../../hooks/useGamepad'
 import { GameTile } from './GameTile'
+import { BottomBar } from '../BottomBar/BottomBar'
+import { assignTileSizes, getTileSpan } from '../../utils/layoutEngine'
+import { Game } from '../../types'
 import './Dashboard.css'
-
-const PAGE_SIZE = 12 // 4 cols x 3 rows
 
 export function Dashboard() {
   const store = useAppStore()
-  const { games, selectedIndex, currentPage, totalPages } = store
+  const { selectedIndex, currentPage, navigateToScreen } = store
+  const totalPages = store.totalPages()
+  const rawGames = store.pageGames()
 
-  const pageGames = games.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE)
+  // Assign tile sizes based on game metadata
+  const games = assignTileSizes(rawGames)
 
   const handleConfirm = useCallback(() => {
     const game = store.selectedGame()
-    if (game) {
-      // Launch game via addon
-      console.log('Launch:', game)
+    if (!game) return
+    if (game.systemTile && game.systemAction) {
+      if (game.systemAction === 'achievements') navigateToScreen('achievements')
+      else if (game.systemAction === 'settings') navigateToScreen('settings')
+    } else {
+      navigateToScreen('gameDetails')
     }
   }, [])
 
-  useGamepad(handleConfirm)
+  useGamepad({
+    onConfirm: handleConfirm,
+    onLB: () => navigateToScreen('achievements'),
+    onRB: () => navigateToScreen('settings'),
+  })
 
-  // Keyboard fallback (dev + desktop users)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       switch (e.key) {
@@ -32,12 +42,8 @@ export function Dashboard() {
         case 'ArrowLeft':  e.preventDefault(); store.moveLeft();  break
         case 'ArrowRight': e.preventDefault(); store.moveRight(); break
         case 'Enter':      handleConfirm(); break
-        case 'Tab':
-          if (e.shiftKey) {
-            e.preventDefault()
-            store.toggleOverlay()
-          }
-          break
+        case 'PageUp':     store.prevPage(); break
+        case 'PageDown':   store.nextPage(); break
       }
     }
     window.addEventListener('keydown', onKey)
@@ -50,54 +56,46 @@ export function Dashboard() {
         <motion.div
           key={currentPage}
           className="game-grid"
-          initial={{ opacity: 0, x: 40 }}
+          initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -40 }}
-          transition={{ duration: 0.2, ease: 'easeInOut' }}
+          exit={{ opacity: 0, x: -50 }}
+          transition={{ duration: 0.22, ease: 'easeInOut' }}
         >
-          {pageGames.map((game, i) => (
-            <GameTile
-              key={game.id}
-              game={game}
-              focused={i === selectedIndex}
-              onClick={() => {
-                store.setSelected(i)
-                handleConfirm()
-              }}
-            />
-          ))}
-
-          {/* Empty placeholders to keep grid shape */}
-          {Array.from({ length: Math.max(0, PAGE_SIZE - pageGames.length) }).map((_, i) => (
-            <div key={`empty-${i}`} className="tile-empty" />
-          ))}
+          {games.map((game, i) => {
+            const size = game.tileSize ?? 'normal'
+            const { col: colSpan, row: rowSpan } = getTileSpan(size)
+            return (
+              <GameTile
+                key={game.id}
+                game={game}
+                focused={i === selectedIndex}
+                onClick={() => {
+                  store.setSelected(i)
+                  handleConfirm()
+                }}
+                style={{
+                  gridColumn: `span ${colSpan}`,
+                  gridRow: `span ${rowSpan}`,
+                }}
+              />
+            )
+          })}
         </motion.div>
       </AnimatePresence>
 
-      {/* Page dots */}
-      {totalPages() > 1 && (
-        <div className="page-dots">
-          {Array.from({ length: totalPages() }).map((_, i) => (
-            <button
-              key={i}
-              className={`dot ${i === currentPage ? 'active' : ''}`}
-              onClick={() => store.setPage(i)}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Bottom hints */}
-      <div className="bottom-hints">
-        <div className="hint-left">
-          <span className="hint"><span className="btn-icon btn-y">Y</span> Edit</span>
-          <span className="hint"><span className="btn-icon btn-x">X</span> Details</span>
-        </div>
-        <div className="hint-right">
-          <span className="hint"><span className="btn-icon btn-a">A</span> Select</span>
-          <span className="hint"><span className="btn-icon btn-b">B</span> Menu</span>
-        </div>
-      </div>
+      <BottomBar
+        leftHints={[
+          { btn: 'Y', label: 'Edit' },
+          { btn: 'MINUS', label: 'Details' },
+        ]}
+        rightHints={[
+          { btn: 'A', label: 'Select' },
+          { btn: 'PLUS', label: 'Menu' },
+        ]}
+        totalPages={totalPages}
+        currentPage={currentPage}
+        onDotClick={store.setPage}
+      />
     </div>
   )
 }

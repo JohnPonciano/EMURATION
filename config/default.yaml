@@ -1,0 +1,38 @@
+# EMURATION - Default Configuration
+# Copy to ~/.config/emuration/config.yaml and customize
+
+romDirectories:
+  - ~/ROMs
+  - ~/Games
+
+emulators:
+  retroarch:
+    path: /usr/bin/retroarch            # or: flatpak run org.libretro.RetroArch
+    coresDir: ~/.config/retroarch/cores
+  dolphin:
+    path: /usr/bin/dolphin-emu
+  pcsx2:
+    path: /usr/bin/pcsx2-qt
+  yuzu:
+    path: /usr/bin/yuzu
+
+retroAchievements:
+  enabled: false
+  username: ""
+  apiKey: ""                            # Get from retroachievements.org/settings
+
+display:
+  theme: default                        # Options: default, dark, oled
+  fullscreen: true
+  resolution: 1280x800                  # Native Steam Deck resolution
+  animations: true
+  vsync: true
+
+scanning:
+  watchForChanges: true
+  scanOnStartup: true
+
+steamDeck:
+  powerAwareRendering: true             # Reduce animations on battery
+  touchInput: true
+  hapticFeedback: false

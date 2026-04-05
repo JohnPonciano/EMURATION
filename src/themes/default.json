@@ -1,0 +1,25 @@
+{
+  "id": "default",
+  "name": "Console Light",
+  "author": "Emuration",
+  "colors": {
+    "--bg-primary": "#e5e8ef",
+    "--bg-secondary": "#d2d6e0",
+    "--bg-card": "rgba(255, 255, 255, 0.7)",
+    "--topbar-bg": "rgba(255, 255, 255, 0.82)",
+    "--topbar-border": "rgba(0, 0, 0, 0.07)",
+    "--bottombar-bg": "rgba(255, 255, 255, 0.7)",
+    "--tile-shadow": "0 4px 18px rgba(0, 0, 0, 0.15)",
+    "--tile-shadow-focus": "0 8px 32px rgba(0, 0, 0, 0.28)",
+    "--tile-border-focus": "rgba(255, 255, 255, 0.95)",
+    "--accent": "#009ac7",
+    "--accent-green": "#3db36b",
+    "--accent-red": "#e84040",
+    "--text-primary": "#191c26",
+    "--text-secondary": "#5a5f72",
+    "--text-muted": "#9298a8",
+    "--focus-ring": "rgba(255, 255, 255, 0.9)",
+    "--pill-bg": "rgba(255, 255, 255, 0.88)",
+    "--pill-shadow": "0 2px 18px rgba(0, 0, 0, 0.12)"
+  }
+}

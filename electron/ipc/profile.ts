@@ -11,13 +11,13 @@ function ensureSavesDir() {
 
 // Export profile + saves to .zip
 ipcMain.handle('profile:export', async (_, data: ProfileExport) => {
-  const { result, filePath } = await dialog.showSaveDialog({
+  const { filePath } = await dialog.showSaveDialog({
     title: 'Export Emuration Profile',
     defaultPath: `emuration-profile-${data.profile.name}.zip`,
     filters: [{ name: 'Emuration Profile', extensions: ['zip'] }]
   })
 
-  if (result === 'cancel' || !filePath) return { ok: false }
+  if (!filePath) return { ok: false }
 
   try {
     // Dynamic import to avoid bundling issues

@@ -1,0 +1,25 @@
+{
+  "id": "oled",
+  "name": "OLED Black",
+  "author": "Emuration",
+  "colors": {
+    "--bg-primary": "#000000",
+    "--bg-secondary": "#0a0a0a",
+    "--bg-card": "rgba(255, 255, 255, 0.05)",
+    "--topbar-bg": "rgba(0, 0, 0, 0.96)",
+    "--topbar-border": "rgba(255, 255, 255, 0.04)",
+    "--bottombar-bg": "rgba(0, 0, 0, 0.96)",
+    "--tile-shadow": "0 4px 24px rgba(0, 0, 0, 0.9)",
+    "--tile-shadow-focus": "0 0 32px rgba(0, 200, 255, 0.3)",
+    "--tile-border-focus": "rgba(0, 200, 255, 0.7)",
+    "--accent": "#00c8ff",
+    "--accent-green": "#00e676",
+    "--accent-red": "#ff1744",
+    "--text-primary": "#ffffff",
+    "--text-secondary": "#808080",
+    "--text-muted": "#404040",
+    "--focus-ring": "rgba(0, 200, 255, 0.6)",
+    "--pill-bg": "rgba(10, 10, 10, 0.98)",
+    "--pill-shadow": "0 2px 20px rgba(0, 200, 255, 0.15)"
+  }
+}

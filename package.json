@@ -1,13 +1,18 @@
 {
   "name": "emuration",
-  "version": "0.1.0",
-  "description": "Retro gaming dashboard with modern console UI",
+  "version": "0.2.0",
+  "description": "Modern game & emulation frontend for Linux desktop and Steam Deck",
   "main": "dist-electron/main.js",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && electron-builder",
+    "build": "tsc && vite build",
+    "build:full": "tsc && vite build && electron-builder",
+    "build:appimage": "electron-builder --linux AppImage",
+    "build:deb": "electron-builder --linux deb",
+    "build:steamdeck": "bash scripts/build-steamdeck.sh",
     "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cli": "electron . --cli"
   },
   "dependencies": {
     "@types/adm-zip": "^0.5.8",
@@ -35,15 +40,17 @@
     "appId": "com.emuration.app",
     "productName": "Emuration",
     "linux": {
-      "target": [
-        "AppImage",
-        "deb"
-      ],
-      "category": "Game"
+      "target": ["AppImage", "deb"],
+      "category": "Game",
+      "synopsis": "Game & Emulation Frontend for Linux and Steam Deck",
+      "description": "A modern console-style game and emulation frontend for Linux desktop environments and Steam Deck."
     },
     "files": [
       "dist/**/*",
       "dist-electron/**/*"
-    ]
+    ],
+    "directories": {
+      "output": "release"
+    }
   }
 }

@@ -1,14 +1,29 @@
 :root {
-  --bg-primary: #e8eaf0;
-  --bg-secondary: #d0d4de;
-  --topbar-bg: rgba(255, 255, 255, 0.85);
-  --topbar-border: rgba(0, 0, 0, 0.08);
-  --tile-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-  --tile-shadow-focus: 0 8px 32px rgba(0, 0, 0, 0.32);
+  --bg-primary: #e5e8ef;
+  --bg-secondary: #d2d6e0;
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --topbar-bg: rgba(255, 255, 255, 0.82);
+  --topbar-border: rgba(0, 0, 0, 0.07);
+  --bottombar-bg: rgba(255, 255, 255, 0.7);
+  --tile-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  --tile-shadow-focus: 0 8px 32px rgba(0, 0, 0, 0.28);
+  --tile-border-focus: rgba(255, 255, 255, 0.95);
   --accent: #009ac7;
-  --text-primary: #1a1a2e;
-  --text-secondary: #555;
-  --focus-ring: #009ac7;
+  --accent-green: #3db36b;
+  --accent-red: #e84040;
+  --text-primary: #191c26;
+  --text-secondary: #5a5f72;
+  --text-muted: #9298a8;
+  --focus-ring: rgba(255, 255, 255, 0.9);
+  --pill-bg: rgba(255, 255, 255, 0.88);
+  --pill-shadow: 0 2px 18px rgba(0, 0, 0, 0.12);
+  --radius-tile: 16px;
+  --radius-card: 14px;
+  --radius-pill: 50px;
+  --btn-a: #4CAF50;
+  --btn-b: #e84040;
+  --btn-x: #2196F3;
+  --btn-y: #FF9800;
 }
 
 * {
@@ -23,8 +38,8 @@ body {
   width: 1280px;
   height: 800px;
   overflow: hidden;
-  background: linear-gradient(160deg, #c8ccd8 0%, #dde0ea 50%, #c8ccd8 100%);
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(155deg, #cdd2df 0%, #dde0ea 40%, #d0d5e2 100%);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: var(--text-primary);
 }
 
@@ -35,5 +50,14 @@ body {
   flex-direction: column;
 }
 
-/* Scrollbar hidden */
 ::-webkit-scrollbar { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}

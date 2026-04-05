@@ -1,0 +1,25 @@
+{
+  "id": "dark",
+  "name": "Console Dark",
+  "author": "Emuration",
+  "colors": {
+    "--bg-primary": "#1a1d28",
+    "--bg-secondary": "#141620",
+    "--bg-card": "rgba(255, 255, 255, 0.07)",
+    "--topbar-bg": "rgba(20, 22, 32, 0.92)",
+    "--topbar-border": "rgba(255, 255, 255, 0.06)",
+    "--bottombar-bg": "rgba(20, 22, 32, 0.9)",
+    "--tile-shadow": "0 4px 18px rgba(0, 0, 0, 0.5)",
+    "--tile-shadow-focus": "0 8px 32px rgba(0, 0, 0, 0.7)",
+    "--tile-border-focus": "rgba(255, 255, 255, 0.6)",
+    "--accent": "#00c8ff",
+    "--accent-green": "#3ecf7a",
+    "--accent-red": "#ff5555",
+    "--text-primary": "#e8eaf2",
+    "--text-secondary": "#9298b0",
+    "--text-muted": "#5a5f78",
+    "--focus-ring": "rgba(255, 255, 255, 0.5)",
+    "--pill-bg": "rgba(30, 34, 50, 0.95)",
+    "--pill-shadow": "0 2px 18px rgba(0, 0, 0, 0.5)"
+  }
+}
