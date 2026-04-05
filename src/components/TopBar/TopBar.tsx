@@ -4,92 +4,88 @@ import { ScreenId } from '../../types'
 import './TopBar.css'
 
 const SCREEN_LABELS: Record<ScreenId, string> = {
-  dashboard: 'Emuration',
+  dashboard:    'Emuration',
   achievements: 'RetroAchievements',
-  settings: 'Settings',
-  gameDetails: '',
-  collections: 'Collections',
+  settings:     'Settings',
+  gameDetails:  '',
+  collections:  'Collections',
 }
 
-const PLAYER_COLORS = ['#e84040', '#2196F3', '#4CAF50', '#FF9800']
-
 export function TopBar() {
-  const { selectedGame, discordConnected, currentScreen, games, favorites } = useAppStore()
+  const selectedGame   = useAppStore(s => s.selectedGame)
+  const discordConnected = useAppStore(s => s.discordConnected)
+  const currentScreen  = useAppStore(s => s.currentScreen)
+  const games          = useAppStore(s => s.games)
+
   const [time, setTime] = useState(new Date())
   const game = selectedGame()
 
   useEffect(() => {
-    const timer = setInterval(() => setTime(new Date()), 1000)
-    return () => clearInterval(timer)
+    const t = setInterval(() => setTime(new Date()), 10_000)
+    return () => clearInterval(t)
   }, [])
 
   const timeStr = time.toLocaleTimeString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: true,
-  }).replace(' ', '\u00A0') // non-breaking space
-
+    hour: '2-digit', minute: '2-digit', hour12: true,
+  })
   const dateStr = `${String(time.getMonth() + 1).padStart(2, '0')}/${String(time.getDate()).padStart(2, '0')}`
 
-  const screenLabel = currentScreen === 'gameDetails' && game
+  const label = currentScreen === 'gameDetails' && game
     ? game.title
     : SCREEN_LABELS[currentScreen]
 
-  const newCount = games.filter(g => g.lastPlayed && Date.now() - g.lastPlayed < 86400000 * 3).length
+  const recentCount = games.filter(
+    g => g.lastPlayed && Date.now() - g.lastPlayed < 86_400_000 * 3
+  ).length
 
   return (
-    <div className="topbar">
+    <header className="topbar">
       {/* Left */}
       <div className="topbar-left">
-        {newCount > 0 && (
-          <div className="topbar-notif">
-            <span className="notif-count">+{newCount}</span>
-          </div>
+        {recentCount > 0 && (
+          <span className="topbar-notif">+{recentCount}</span>
         )}
-        <div className="player-avatars">
-          {PLAYER_COLORS.slice(0, 1).map((color, i) => (
-            <div key={i} className="player-avatar" style={{ background: color }} />
-          ))}
+        {/* Player avatar stack */}
+        <div className="player-stack">
+          <div className="player-dot" style={{ background: '#e84040' }} />
         </div>
-        <div className="topbar-btn-pill">LT</div>
+        <div className="topbar-pill-sm">LT</div>
       </div>
 
-      {/* Center pill */}
+      {/* Center — title pill */}
       <div className="topbar-center">
-        <div className="topbar-pill">
-          <span className="topbar-title">{screenLabel}</span>
+        <div className="topbar-title-pill">
+          <span className="topbar-title">{label}</span>
         </div>
       </div>
 
       {/* Right */}
       <div className="topbar-right">
-        <div className="topbar-btn-pill">RT</div>
-        <div className="topbar-clock-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 6v6l4 2"/>
-          </svg>
-        </div>
-        <div className="clock">
-          <span className="clock-time">{timeStr}</span>
-          <span className="clock-sep"> | </span>
-          <span className="clock-date">{dateStr}</span>
-        </div>
+        <div className="topbar-pill-sm">RT</div>
+        <ClockIcon />
+        <span className="topbar-clock">{timeStr} | {dateStr}</span>
         <BatteryIcon />
-        <div className="avatar-bubble">
-          <span className="avatar-text">EM</span>
-        </div>
+        <div className="topbar-avatar">EM</div>
       </div>
-    </div>
+    </header>
+  )
+}
+
+function ClockIcon() {
+  return (
+    <svg className="topbar-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </svg>
   )
 }
 
 function BatteryIcon() {
   return (
-    <svg className="battery-icon" width="24" height="14" viewBox="0 0 24 14" fill="none">
-      <rect x="1" y="1" width="19" height="12" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-      <rect x="2.5" y="2.5" width="11" height="9" rx="1" fill="currentColor"/>
-      <path d="M21 4.5v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+    <svg className="topbar-icon" width="22" height="13" viewBox="0 0 26 13" fill="none">
+      <rect x="0.75" y="0.75" width="20.5" height="11.5" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+      <rect x="2.5" y="2.5" width="12" height="8" rx="1" fill="currentColor"/>
+      <path d="M22.5 4.5v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
     </svg>
   )
 }

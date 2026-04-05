@@ -3,16 +3,16 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  padding: 16px 24px 0;
 }
 
 .game-grid {
   flex: 1;
   display: grid;
-  /* 6 equal columns — supports normal (1), wide (2), large (2) tiles */
   grid-template-columns: repeat(6, 1fr);
   grid-template-rows: repeat(3, 1fr);
-  gap: 14px;
-  padding: 20px 28px 16px;
-  /* Auto-placement fills available space */
-  grid-auto-flow: dense;
+  gap: 12px;
+  /* Explicit placement — no auto-flow */
+  grid-auto-flow: unset;
+  overflow: hidden;
 }

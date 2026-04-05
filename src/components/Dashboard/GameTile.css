@@ -1,136 +1,164 @@
+/* ── Base tile ────────────────────────────────────────────────────────── */
 .game-tile {
   position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-tile);
-  overflow: visible;
+  border-radius: 18px;
   cursor: pointer;
   outline: none;
+  /* Let the grid control size */
+  min-width: 0;
+  min-height: 0;
 }
 
-/* Size variants */
-.tile-normal  { /* 1x1 — default */ }
-.tile-wide    { /* 2x1 */ }
-.tile-tall    { /* 1x2 */ }
-.tile-large   { /* 2x2 */ }
-
-.tile-cover {
+.tile-inner {
   width: 100%;
   height: 100%;
-  border-radius: var(--radius-tile);
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: var(--tile-shadow);
-  transition: box-shadow 0.15s ease;
   position: relative;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.18), 0 1px 4px rgba(0,0,0,0.1);
+  transition: box-shadow 0.15s ease;
 }
 
-.tile-cover img {
+.game-tile.focused .tile-inner {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.30), 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Cover image */
+.tile-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-/* Focus ring overlay */
-.tile-focus-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-tile);
-  border: 3px solid var(--focus-ring);
-  pointer-events: none;
-  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.3);
-}
-
-.game-tile.focused .tile-cover {
-  box-shadow: var(--tile-shadow-focus);
-}
-
-/* Placeholder */
-.tile-placeholder {
+/* ── Placeholder art ──────────────────────────────────────────────────── */
+.tile-art {
   width: 100%;
   height: 100%;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 12px;
+  justify-content: flex-end;
 }
 
-.tile-platform {
-  font-size: 10px;
-  font-weight: 700;
+/* Decorative circles for depth */
+.art-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  pointer-events: none;
+}
+.art-circle-1 {
+  width: 140%;
+  aspect-ratio: 1;
+  top: -50%;
+  right: -30%;
+}
+.art-circle-2 {
+  width: 80%;
+  aspect-ratio: 1;
+  bottom: -40%;
+  left: -20%;
+  background: rgba(0,0,0,0.15);
+}
+
+/* Platform badge */
+.art-platform {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
   color: rgba(255,255,255,0.55);
-  letter-spacing: 1.5px;
+  background: rgba(0,0,0,0.25);
+  padding: 2px 7px;
+  border-radius: 4px;
   text-transform: uppercase;
 }
 
-.tile-name {
-  font-size: 13px;
-  font-weight: 600;
+/* Title block at bottom */
+.art-content {
+  position: relative;
+  padding: 10px 11px 10px;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 100%);
+}
+
+.art-title {
+  font-size: 11px;
+  font-weight: 700;
   color: rgba(255,255,255,0.92);
-  text-align: center;
-  line-height: 1.35;
+  line-height: 1.3;
   word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
+.art-title--md { font-size: 13px; }
+.art-title--lg { font-size: 16px; -webkit-line-clamp: 3; }
 
-.tile-wide .tile-name,
-.tile-large .tile-name {
-  font-size: 16px;
-}
-
-/* System tiles */
+/* ── System tiles ─────────────────────────────────────────────────────── */
 .tile-system {
   width: 100%;
   height: 100%;
+  background: linear-gradient(145deg, #e5e8ef, #d2d6e0);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  background: rgba(255,255,255,0.15);
-}
-
-.system-icon {
-  color: rgba(255,255,255,0.85);
-  opacity: 0.9;
+  gap: 7px;
+  position: relative;
+  overflow: hidden;
 }
 
 .system-label {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  color: rgba(255,255,255,0.85);
-  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  text-align: center;
 }
 
-/* Badges */
+/* ── Focus ring ───────────────────────────────────────────────────────── */
+.tile-focus-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  border: 3px solid rgba(255,255,255,0.95);
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
+}
+
+/* ── Badges ───────────────────────────────────────────────────────────── */
 .tile-badge {
   position: absolute;
-  bottom: 10px;
+  bottom: 9px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: 5px;
   border-radius: 50px;
-  padding: 4px 12px;
+  padding: 4px 12px 4px 8px;
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  pointer-events: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
 }
 
-.tile-badge-jumpback {
-  background: rgba(255,255,255,0.9);
+.tile-badge--jumpback {
+  background: rgba(255,255,255,0.93);
   color: var(--text-primary);
 }
 
-.tile-badge-beenwhile {
-  background: rgba(33, 150, 243, 0.85);
+.tile-badge--beenwhile {
+  background: rgba(33, 150, 243, 0.88);
   color: white;
 }
 
-.badge-btn-a {
+.badge-a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -139,17 +167,18 @@
   border-radius: 50%;
   background: var(--btn-a);
   color: white;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: 8px;
+  font-weight: 900;
   flex-shrink: 0;
 }
 
-/* Favorite heart */
-.tile-favorite {
+/* ── Favorite ─────────────────────────────────────────────────────────── */
+.tile-heart {
   position: absolute;
   top: 8px;
-  right: 10px;
-  color: #e84040;
-  font-size: 14px;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  left: 10px;
+  color: #ff4f4f;
+  font-size: 13px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  pointer-events: none;
 }

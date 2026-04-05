@@ -1,9 +1,7 @@
 import { create } from 'zustand'
 import { Game, Addon, ScreenId } from '../types'
 
-const COLS = 7
-const ROWS = 3
-const PAGE_SIZE = 16 // mixed grid can hold ~16 tiles
+const COLS = 6
 
 interface AppStore {
   games: Game[]
@@ -25,7 +23,6 @@ interface AppStore {
   setDiscordConnected: (v: boolean) => void
   toggleFavorite: (gameId: string) => void
 
-  // Navigation helpers
   moveUp: () => void
   moveDown: () => void
   moveLeft: () => void
@@ -37,6 +34,11 @@ interface AppStore {
   totalPages: () => number
   pageGames: () => Game[]
 }
+
+// ── Pagination (mirrors packGrid page logic) ──────────────────────────────────
+const PAGE_SIZE = 12   // conservative: guaranteed to fit a 6×3 page with any tile mix
+// Real paging is done by the Dashboard component via packGrid.
+// The store only needs a rough page size to partition the list.
 
 export const useAppStore = create<AppStore>((set, get) => ({
   games: [],
@@ -55,62 +57,60 @@ export const useAppStore = create<AppStore>((set, get) => ({
   setPage: (currentPage) => set({ currentPage, selectedIndex: 0 }),
   navigateToScreen: (currentScreen) => set({ currentScreen, selectedIndex: 0 }),
   toggleOverlay: () => set((s) => ({ overlayVisible: !s.overlayVisible })),
-  setDiscordConnected: (discordConnected) => set({ discordConnected }),
-  toggleFavorite: (gameId) => set((s) => {
-    const favs = s.favorites.includes(gameId)
+  setDiscordConnected: (v) => set({ discordConnected: v }),
+  toggleFavorite: (gameId) => set((s) => ({
+    favorites: s.favorites.includes(gameId)
       ? s.favorites.filter(id => id !== gameId)
-      : [...s.favorites, gameId]
-    return { favorites: favs }
-  }),
+      : [...s.favorites, gameId],
+  })),
 
   moveUp: () => set((s) => {
-    const newIdx = s.selectedIndex - COLS
-    if (newIdx < 0) return {}
-    return { selectedIndex: newIdx }
+    const n = s.selectedIndex - COLS
+    return n >= 0 ? { selectedIndex: n } : {}
   }),
 
   moveDown: () => set((s) => {
     const pg = get().pageGames()
-    const newIdx = s.selectedIndex + COLS
-    if (newIdx >= pg.length) return {}
-    return { selectedIndex: newIdx }
+    const n = s.selectedIndex + COLS
+    return n < pg.length ? { selectedIndex: n } : {}
   }),
 
   moveLeft: () => set((s) => {
-    if (s.selectedIndex <= 0) return {}
-    return { selectedIndex: s.selectedIndex - 1 }
+    if (s.selectedIndex > 0) return { selectedIndex: s.selectedIndex - 1 }
+    return {}
   }),
 
   moveRight: () => set((s) => {
     const pg = get().pageGames()
-    if (s.selectedIndex >= pg.length - 1) return {}
-    return { selectedIndex: s.selectedIndex + 1 }
+    if (s.selectedIndex < pg.length - 1) return { selectedIndex: s.selectedIndex + 1 }
+    return {}
   }),
 
   nextPage: () => set((s) => {
     const total = get().totalPages()
-    if (s.currentPage >= total - 1) return {}
-    return { currentPage: s.currentPage + 1, selectedIndex: 0 }
+    return s.currentPage < total - 1
+      ? { currentPage: s.currentPage + 1, selectedIndex: 0 }
+      : {}
   }),
 
-  prevPage: () => set((s) => {
-    if (s.currentPage <= 0) return {}
-    return { currentPage: s.currentPage - 1, selectedIndex: 0 }
-  }),
+  prevPage: () => set((s) =>
+    s.currentPage > 0
+      ? { currentPage: s.currentPage - 1, selectedIndex: 0 }
+      : {},
+  ),
 
   selectedGame: () => {
     const s = get()
-    const pg = s.pageGames()
-    return pg[s.selectedIndex] ?? null
+    return get().pageGames()[s.selectedIndex] ?? null
   },
 
   totalPages: () => {
-    const s = get()
-    return Math.max(1, Math.ceil(s.games.length / PAGE_SIZE))
+    const { games } = get()
+    return Math.max(1, Math.ceil(games.length / PAGE_SIZE))
   },
 
   pageGames: () => {
-    const s = get()
-    return s.games.slice(s.currentPage * PAGE_SIZE, (s.currentPage + 1) * PAGE_SIZE)
+    const { games, currentPage } = get()
+    return games.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE)
   },
 }))

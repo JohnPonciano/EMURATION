@@ -1,13 +1,13 @@
 .topbar {
   height: 56px;
-  background: var(--topbar-bg);
-  border-bottom: 1px solid var(--topbar-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255,255,255,0.78);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
+  padding: 0 20px;
   flex-shrink: 0;
   z-index: 10;
 }
@@ -16,7 +16,7 @@
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-width: 200px;
 }
 
@@ -27,32 +27,27 @@
   padding: 2px 9px;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
 }
 
-.player-avatars {
+.player-stack {
   display: flex;
   align-items: center;
 }
 
-.player-avatar {
-  width: 26px;
-  height: 26px;
+.player-dot {
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 2px solid rgba(255,255,255,0.8);
-  margin-left: -6px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  border: 2px solid rgba(255,255,255,0.85);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
 }
 
-.player-avatar:first-child {
-  margin-left: 0;
-}
-
-.topbar-btn-pill {
-  background: rgba(0, 0, 0, 0.12);
+.topbar-pill-sm {
+  background: rgba(0,0,0,0.1);
   border-radius: 6px;
-  padding: 3px 8px;
-  font-size: 11px;
+  padding: 2px 8px;
+  font-size: 10px;
   font-weight: 800;
   color: var(--text-secondary);
   letter-spacing: 0.5px;
@@ -63,74 +58,59 @@
   flex: 1;
   display: flex;
   justify-content: center;
+  padding: 0 16px;
 }
 
-.topbar-pill {
-  background: var(--pill-bg);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--pill-shadow);
-  padding: 7px 36px;
-  max-width: 520px;
+.topbar-title-pill {
+  background: rgba(255,255,255,0.88);
+  border-radius: 50px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+  padding: 7px 40px;
+  max-width: 500px;
+  min-width: 240px;
   text-align: center;
+  flex-shrink: 1;
 }
 
 .topbar-title {
   font-size: 17px;
   font-weight: 700;
   color: var(--text-primary);
-  letter-spacing: 0.2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  display: block;
 }
 
 /* ── Right ── */
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-width: 200px;
   justify-content: flex-end;
 }
 
-.topbar-clock-icon {
+.topbar-icon {
   color: var(--text-secondary);
   opacity: 0.7;
-  display: flex;
+  flex-shrink: 0;
 }
 
-.clock {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  font-size: 14px;
+.topbar-clock {
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-primary);
   white-space: nowrap;
 }
 
-.clock-sep {
-  color: var(--text-muted);
-  margin: 0 2px;
-}
-
-.clock-date {
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-.battery-icon {
-  color: var(--text-secondary);
-  opacity: 0.8;
-}
-
-.avatar-bubble {
-  width: 36px;
-  height: 36px;
+.topbar-avatar {
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #e84040, #ff6b6b);
-  border: 3px solid rgba(255,255,255,0.85);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #e84040, #ff7070);
+  border: 2.5px solid rgba(255,255,255,0.85);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -138,4 +118,5 @@
   font-weight: 800;
   color: white;
   letter-spacing: 0.3px;
+  flex-shrink: 0;
 }

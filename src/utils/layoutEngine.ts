@@ -1,72 +1,86 @@
 import { Game, TileSize } from '../types'
 
-export interface TileLayout {
+export interface PlacedTile {
   game: Game
-  gridColumn: string
-  gridRow: string
-  tileSize: TileSize
+  col: number      // 1-indexed grid-column-start
+  row: number      // 1-indexed grid-row-start
+  colSpan: number
+  rowSpan: number
+}
+
+export function getTileSpan(size: TileSize = 'normal'): { col: number; row: number } {
+  switch (size) {
+    case 'wide':  return { col: 2, row: 1 }
+    case 'tall':  return { col: 1, row: 2 }
+    case 'large': return { col: 2, row: 2 }
+    default:      return { col: 1, row: 1 }
+  }
 }
 
 /**
- * Assigns tile sizes based on game metadata.
- * - Recently played (< 1 day) → wide (featured, "Jump back in!")
- * - Has video/background → large (showcase)
- * - Played long ago (> 30 days) → normal with "Been a while" badge
- * - System tiles get their assigned size
- * - Everything else → normal
+ * Pack games into a grid using a 2-D occupancy map.
+ * Returns tiles with EXPLICIT col/row positions — no CSS auto-placement surprises.
  */
-export function assignTileSizes(games: Game[]): Game[] {
-  const now = Date.now()
-  const ONE_DAY = 86400000
-  const THIRTY_DAYS = ONE_DAY * 30
+export function packGrid(
+  games: Game[],
+  cols = 6,
+  rows = 3,
+): PlacedTile[] {
+  // occupancy[row][col] = true if cell taken
+  const occ: boolean[][] = Array.from({ length: rows }, () => new Array(cols).fill(false))
 
-  return games.map((game, i) => {
-    if (game.tileSize) return game // already assigned
+  const placed: PlacedTile[] = []
 
-    let tileSize: TileSize = 'normal'
+  for (const game of games) {
+    const { col: cs, row: rs } = getTileSpan(game.tileSize ?? 'normal')
 
-    if (game.systemTile) {
-      tileSize = 'normal'
-    } else if (game.featured || (game.lastPlayed && now - game.lastPlayed < ONE_DAY)) {
-      tileSize = 'wide'
-    } else if (game.videoPath || game.backgroundPath) {
-      // First game with video/background gets large
-      tileSize = 'large'
+    let found = false
+    outer:
+    for (let r = 0; r <= rows - rs; r++) {
+      for (let c = 0; c <= cols - cs; c++) {
+        // Check if bounding box is free
+        let free = true
+        for (let dr = 0; dr < rs && free; dr++)
+          for (let dc = 0; dc < cs && free; dc++)
+            if (occ[r + dr][c + dc]) free = false
+
+        if (free) {
+          // Mark cells occupied
+          for (let dr = 0; dr < rs; dr++)
+            for (let dc = 0; dc < cs; dc++)
+              occ[r + dr][c + dc] = true
+
+          placed.push({ game, col: c + 1, row: r + 1, colSpan: cs, rowSpan: rs })
+          found = true
+          break outer
+        }
+      }
     }
+    if (!found) break // grid full — remaining go to next page
+  }
 
-    return { ...game, tileSize }
-  })
+  return placed
 }
 
-/**
- * Determines the badge text for a game tile
- */
 export function getGameBadge(game: Game): { text: string; type: 'jumpback' | 'beenwhile' } | null {
   if (game.systemTile) return null
-
   const now = Date.now()
-  const ONE_DAY = 86400000
-  const THIRTY_DAYS = ONE_DAY * 30
-
-  if (game.lastPlayed && now - game.lastPlayed < ONE_DAY * 3) {
+  const DAY = 86_400_000
+  if (game.lastPlayed && now - game.lastPlayed < DAY * 3)
     return { text: 'Jump back in!', type: 'jumpback' }
-  }
-
-  if (game.lastPlayed && now - game.lastPlayed > THIRTY_DAYS) {
+  if (game.lastPlayed && now - game.lastPlayed > DAY * 30)
     return { text: 'Been a while...', type: 'beenwhile' }
-  }
-
   return null
 }
 
-/**
- * CSS grid span values for each tile size
- */
-export function getTileSpan(size: TileSize): { col: number; row: number } {
-  switch (size) {
-    case 'wide': return { col: 2, row: 1 }
-    case 'tall': return { col: 1, row: 2 }
-    case 'large': return { col: 2, row: 2 }
-    default: return { col: 1, row: 1 }
-  }
+export function assignTileSizes(games: Game[]): Game[] {
+  const now = Date.now()
+  const DAY = 86_400_000
+  return games.map(game => {
+    if (game.tileSize) return game   // already set
+    if (game.systemTile) return game
+    if (game.featured || (game.lastPlayed && now - game.lastPlayed < DAY))
+      return { ...game, tileSize: 'wide' as TileSize }
+    return game
+  })
 }
